@@ -1,0 +1,4 @@
+noise,noisy,gaussian,median,bilateral
+gaussian=20,22.87,24.64,26.02,28.43
+salt_pepper=10,14.46,19.81,29.63,16.03
+speckle=20,19.91,22.97,23.59,24.72
