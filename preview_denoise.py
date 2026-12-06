@@ -23,13 +23,13 @@ CSV_PATH = os.path.join(BASE_DIR, "results", "denoise_results.csv")
 # TODO: temporary stub until Team 3 delivers metrics.py.
 # When metrics.py is merged, delete this function and use: from metrics import psnr
 def psnr(a, b):
-    """PSNR in dB between two uint8 images (higher is better). Returns float."""
+
     mse = np.mean((np.asarray(a, dtype=np.float64) - np.asarray(b, dtype=np.float64)) ** 2)
     return float("inf") if mse == 0 else float(10 * np.log10(255.0 ** 2 / mse))
 
 
 def compare_methods():
-    """Average PSNR over all sample images and TRIALS noise seeds; save results to CSV."""
+
     rows = []
     for kind, level in NOISE_SETTINGS:
         sums = {"noisy": 0.0, **{m: 0.0 for m in METHODS}}
@@ -58,7 +58,7 @@ def compare_methods():
 
 
 def show_before_after(base, kind, level):
-    """Show original, noisy and denoised images with PSNR in titles, and save the figure."""
+
     np.random.seed(0)
     noisy = add_noise(base, kind=kind, level=level)
     panels = [("Original", base), (f"Noisy ({kind}={level})\nPSNR {psnr(base, noisy):.2f} dB", noisy)]

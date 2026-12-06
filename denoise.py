@@ -5,7 +5,7 @@ SUPPORTED_METHODS = ("none", "gaussian", "median", "bilateral")
 
 
 def _normalize_kernel_size(ksize: int) -> int:
-    """Return an odd kernel size >= 1; even values are rounded up to the next odd number."""
+
     k = int(ksize)
     if k < 1:
         raise ValueError("Kernel size ksize must be >= 1.")
@@ -21,18 +21,7 @@ def denoise(
     sigma_color: float = 75.0,
     sigma_space: float = 75.0,
 ) -> np.ndarray:
-    """
-    Remove noise from a 2D grayscale image.
 
-    Inputs:
-        img: (H, W) grayscale image.
-        method: "none" | "gaussian" | "median" | "bilateral".
-        ksize: filter size; even values are rounded up to the next odd number.
-        sigma_color: bilateral filter color sigma (used only by "bilateral").
-        sigma_space: bilateral filter space sigma (used only by "bilateral").
-    Output:
-        (H, W) uint8 image in [0, 255].
-    """
     if img is None:
         raise ValueError("Input image cannot be None.")
 
