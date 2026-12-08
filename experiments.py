@@ -47,7 +47,7 @@ def collect_results(records=None, run_fn=None, img=None):
     elif run_fn is not None and img is not None:
         for cond_name, cond_cfg in EXPERIMENT_CONDITIONS:
             for mode_name, patch_size, mode_cfg in REGRESSION_MODES:
-                config = {cond_cfg, mode_cfg}
+                config = {**cond_cfg, **mode_cfg}
                 try:
                     result = run_fn(img, config)
                 except (NotImplementedError, ValueError):
