@@ -111,19 +111,46 @@ def _evaluate(a, b):
 
 
 # ---------------------------------------------------------------- main entry
+
 def _prepare(img, size, to_gray, notes):
     img = np.asarray(img)
+
     if img.dtype != np.uint8:
         img = np.clip(img, 0, 255).astype(np.uint8)
-    if img.ndim == 3 and to_gray:
-        img = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        notes.append("Patch mode works on grayscale: image converted to gray.")
-    h, w = img.shape[:2]
+
+    # Regression features require a 2D grayscale image.
+    if img.ndim == 3:
+        if img.shape[2] == 3:
+            img = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        elif img.shape[2] == 4:
+            img = cv2.cvtColor(img, cv2.COLOR_BGRA2GRAY)
+        else:
+            raise ValueError(
+                f"Expected 1, 3, or 4 channels, got {img.shape[2]}"
+            )
+
+        notes.append("Color image converted to grayscale.")
+
+    if img.ndim != 2:
+        raise ValueError(
+            f"Expected a 2D grayscale image, got shape {img.shape}"
+        )
+
+    if size <= 0:
+        raise ValueError("Image size must be greater than zero.")
+
+    h, w = img.shape
     scale = size / max(h, w)
-    if scale < 1:  # only shrink, keep aspect ratio
-        img = cv2.resize(img, (max(1, round(w * scale)), max(1, round(h * scale))),
-                         interpolation=cv2.INTER_AREA)
+
+    if scale < 1:
+        img = cv2.resize(
+            img,
+            (max(1, round(w * scale)), max(1, round(h * scale))),
+            interpolation=cv2.INTER_AREA
+        )
+
     return img
+
 
 
 def run_pipeline(img, config):
