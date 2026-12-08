@@ -65,7 +65,7 @@ def collect_results(records=None, run_fn=None, img=None):
                 else:
                     ref_img = result.get("original", img)
 
-                metrics = result.get("metrics") or evaluate(ref_img, result["pred"])
+                metrics = result.get("metrics_target") or evaluate(ref_img, result["pred"])
                 rows.append({
                     "condition": cond_name,
                     "mode": mode_name,
