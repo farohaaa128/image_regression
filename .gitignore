@@ -18,3 +18,5 @@ Thumbs.db
 
 # Temporary files
 *.tmp
+
+results/run_*/
