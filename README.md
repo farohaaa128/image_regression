@@ -24,6 +24,7 @@ The application provides a graphical user interface (GUI) built with Tkinter, al
 ## 3. Main Features
 
 ### Image Processing
+
 - Grayscale image loading and resizing.
 - Gaussian Noise.
 - Salt and Pepper Noise.
@@ -35,6 +36,7 @@ The application provides a graphical user interface (GUI) built with Tkinter, al
 - CLAHE.
 
 ### Regression Models
+
 - Coordinate-Based Regression:
   - Uses pixel coordinates (x, y) as input features.
   - Supports polynomial feature expansion.
@@ -44,6 +46,7 @@ The application provides a graphical user interface (GUI) built with Tkinter, al
   - Excludes the center pixel from the input features.
 
 ### Evaluation
+
 - Mean Squared Error (MSE).
 - Root Mean Squared Error (RMSE).
 - Peak Signal-to-Noise Ratio (PSNR).
@@ -51,7 +54,9 @@ The application provides a graphical user interface (GUI) built with Tkinter, al
 - Model comparison under different image-processing conditions.
 
 ### Graphical User Interface
+
 The Tkinter GUI allows users to:
+
 - Load an image.
 - Configure noise type and level.
 - Select a denoising method.
@@ -227,11 +232,11 @@ Uses neighboring pixels around each target pixel. The center pixel is excluded f
 
 The project evaluates reconstructed images using:
 
-| Metric | Description |
-|---|---|
-| MSE | Measures the average squared difference between images. |
-| RMSE | Measures the square root of the mean squared error. |
-| PSNR | Measures reconstruction quality in decibels. |
+| Metric | Description                                             |
+| ------ | ------------------------------------------------------- |
+| MSE    | Measures the average squared difference between images. |
+| RMSE   | Measures the square root of the mean squared error.     |
+| PSNR   | Measures reconstruction quality in decibels.            |
 
 An error map is also generated to visualize the absolute difference between the reference and predicted images.
 
@@ -239,12 +244,12 @@ An error map is also generated to visualize the absolute difference between the 
 
 The project was divided into four teams, with each team responsible for a specific part of the system.
 
-| Team | Responsibility | Main Files |
-|---|---|---|
-| Team 1 | Data Loading, Noise and Noise Reduction | `data_loader.py`, `noise.py`, `denoise.py` |
-| Team 2 | Histogram Equalization and Coordinate Regression | `equalize.py`, `features.py`, `model.py` |
-| Team 3 | Patch Features, Metrics and Experiments | `features_patch.py`, `metrics.py`, `experiments.py` |
-| Team 4 | GUI, Pipeline and Integration | `gui.py`, `pipeline.py`, `main.py`, `requirements.txt` |
+| Team   | Responsibility                                   | Main Files                                             |
+| ------ | ------------------------------------------------ | ------------------------------------------------------ |
+| Team 1 | Data Loading, Noise and Noise Reduction          | `data_loader.py`, `noise.py`, `denoise.py`             |
+| Team 2 | Histogram Equalization and Coordinate Regression | `equalize.py`, `features.py`, `model.py`               |
+| Team 3 | Patch Features, Metrics and Experiments          | `features_patch.py`, `metrics.py`, `experiments.py`    |
+| Team 4 | GUI, Pipeline and Integration                    | `gui.py`, `pipeline.py`, `main.py`, `requirements.txt` |
 
 Each team was responsible for implementing and testing its assigned modules. The final application integrates all modules into one working system.
 
